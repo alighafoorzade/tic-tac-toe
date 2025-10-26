@@ -1,16 +1,13 @@
+"use client";
+import { useEffect, useMemo, useState } from "react";
 import Cell from "../cell/Cell";
-
-const Board = (size=3) => {
-    const [values, setValues] = useState([]);
-    const elements = [];
-    for (let i = 0; i < size; i++) {
-        for (let j = 0; j < size; j++) {
-            elements.push(<Cell value={values[i*size + j]} />)
-        }
-    }
-    return <div>
-        {elements}
-    </div>
-}
+import { useGameLogic } from "./functions";
+import { useRender } from "./render";
+const Board = ({ size }: {size: number}) => {
+  const { onClick, values } = useGameLogic(size);
+  console.log(size)
+  const cells = useRender(values,size,onClick)
+  return <div className="flex flex-wrap max-w-96">{cells}</div>;
+};
 
 export default Board;
